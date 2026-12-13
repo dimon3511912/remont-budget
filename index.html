@@ -2,7 +2,12 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no"
+  >
+
   <title>Ремонт Бюджет</title>
 
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
@@ -12,12 +17,23 @@
       box-sizing: border-box;
     }
 
-    html, body {
+    html,
+    body {
       margin: 0;
       min-height: 100%;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
-      background: var(--tg-theme-secondary-bg-color, #f3f4f6);
-      color: var(--tg-theme-text-color, #111827);
+      font-family:
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        Roboto,
+        Arial,
+        sans-serif;
+
+      background:
+        var(--tg-theme-secondary-bg-color, #f3f4f6);
+
+      color:
+        var(--tg-theme-text-color, #111827);
     }
 
     body {
@@ -38,7 +54,7 @@
     }
 
     .title {
-      font-size: 24px;
+      font-size: 25px;
       font-weight: 800;
     }
 
@@ -48,17 +64,42 @@
       margin-top: 3px;
     }
 
+    .refresh {
+      width: 44px;
+      height: 44px;
+      border: none;
+      border-radius: 14px;
+      background:
+        var(--tg-theme-bg-color, #fff);
+
+      color:
+        var(--tg-theme-text-color, #111);
+
+      font-size: 20px;
+      cursor: pointer;
+    }
+
     .card {
-      background: var(--tg-theme-bg-color, #ffffff);
+      background:
+        var(--tg-theme-bg-color, #fff);
+
       border-radius: 22px;
       padding: 20px;
       margin-bottom: 14px;
-      box-shadow: 0 6px 25px rgba(0,0,0,.06);
+
+      box-shadow:
+        0 6px 25px rgba(0,0,0,.06);
     }
 
     .balance-card {
-      background: linear-gradient(135deg, #151515, #303030);
-      color: white;
+      background:
+        linear-gradient(
+          135deg,
+          #151515,
+          #303030
+        );
+
+      color: #fff;
       padding: 24px;
     }
 
@@ -71,6 +112,7 @@
       font-size: 38px;
       font-weight: 800;
       margin-top: 8px;
+      letter-spacing: -1px;
     }
 
     .stats {
@@ -81,7 +123,9 @@
     }
 
     .stat {
-      background: rgba(255,255,255,.10);
+      background:
+        rgba(255,255,255,.10);
+
       border-radius: 15px;
       padding: 13px;
     }
@@ -106,11 +150,15 @@
 
     button {
       border: none;
-      border-radius: 17px;
-      padding: 16px;
-      font-size: 15px;
-      font-weight: 700;
+      font-family: inherit;
       cursor: pointer;
+    }
+
+    .action-btn {
+      border-radius: 17px;
+      padding: 17px 10px;
+      font-size: 15px;
+      font-weight: 750;
     }
 
     .income-btn {
@@ -134,8 +182,11 @@
       justify-content: space-between;
       align-items: center;
       gap: 12px;
+
       padding: 12px 0;
-      border-bottom: 1px solid rgba(0,0,0,.06);
+
+      border-bottom:
+        1px solid rgba(0,0,0,.06);
     }
 
     .transaction:last-child {
@@ -144,19 +195,45 @@
 
     .tx-left {
       min-width: 0;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .tx-icon {
+      flex: 0 0 auto;
+      width: 42px;
+      height: 42px;
+
+      border-radius: 14px;
+      background: #f0f1f3;
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      font-size: 19px;
     }
 
     .tx-category {
+      font-size: 14px;
       font-weight: 700;
+    }
+
+    .tx-note {
+      font-size: 12px;
+      opacity: .7;
+      margin-top: 2px;
     }
 
     .tx-meta {
       font-size: 12px;
-      opacity: .55;
+      opacity: .5;
       margin-top: 3px;
     }
 
     .tx-amount {
+      flex: 0 0 auto;
       font-weight: 800;
     }
 
@@ -168,162 +245,1610 @@
       color: #d12f2f;
     }
 
-    .loading,
-    .error {
+    .category {
+      margin-bottom: 14px;
+    }
+
+    .category:last-child {
+      margin-bottom: 0;
+    }
+
+    .category-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+
+      font-size: 13px;
+      margin-bottom: 7px;
+    }
+
+    .bar {
+      width: 100%;
+      height: 8px;
+
+      background: #ececec;
+      border-radius: 20px;
+      overflow: hidden;
+    }
+
+    .fill {
+      height: 100%;
+      border-radius: 20px;
+      background: #333;
+    }
+
+    .member {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+
+      padding: 12px 0;
+
+      border-bottom:
+        1px solid rgba(0,0,0,.06);
+    }
+
+    .member:last-child {
+      border-bottom: none;
+    }
+
+    .member-name {
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .member-role {
+      margin-top: 3px;
+      font-size: 12px;
+      opacity: .55;
+    }
+
+    .request-buttons {
+      display: flex;
+      gap: 7px;
+    }
+
+    .small-btn {
+      width: 38px;
+      height: 38px;
+
+      border-radius: 12px;
+
+      font-size: 16px;
+      font-weight: 800;
+    }
+
+    .approve {
+      background: #e7f8ee;
+      color: #118546;
+    }
+
+    .deny {
+      background: #ffebeb;
+      color: #c62828;
+    }
+
+    .primary {
+      width: 100%;
+
+      padding: 16px;
+
+      border-radius: 15px;
+
+      font-size: 15px;
+      font-weight: 750;
+
+      background:
+        var(--tg-theme-button-color, #111);
+
+      color:
+        var(--tg-theme-button-text-color, #fff);
+    }
+
+    .secondary {
+      width: 100%;
+
+      padding: 15px;
+      margin-top: 9px;
+
+      border-radius: 15px;
+
+      font-size: 15px;
+      font-weight: 700;
+
+      background: #ececec;
+      color: #333;
+    }
+
+    .empty {
+      padding: 20px 0;
+      text-align: center;
+      opacity: .5;
+      font-size: 14px;
+    }
+
+    .access {
+      padding-top: 80px;
+      text-align: center;
+    }
+
+    .access h2 {
+      font-size: 27px;
+      margin-bottom: 12px;
+    }
+
+    .access p {
+      line-height: 1.5;
+      opacity: .65;
+      margin-bottom: 25px;
+    }
+
+    .modal {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+
+      display: none;
+
+      justify-content: center;
+      align-items: flex-end;
+
+      background:
+        rgba(0,0,0,.55);
+    }
+
+    .modal.open {
+      display: flex;
+    }
+
+    .modal-sheet {
+      width: 100%;
+      max-width: 600px;
+
+      background:
+        var(--tg-theme-bg-color, #fff);
+
+      border-radius:
+        25px 25px 0 0;
+
+      padding:
+        22px 20px 28px;
+    }
+
+    .modal-title {
+      font-size: 21px;
+      font-weight: 800;
+      margin-bottom: 17px;
+    }
+
+    input,
+    select {
+      width: 100%;
+
+      padding: 15px;
+      margin-bottom: 11px;
+
+      border:
+        1px solid #ddd;
+
+      border-radius: 14px;
+
+      font-family: inherit;
+      font-size: 16px;
+
+      color:
+        var(--tg-theme-text-color, #111);
+
+      background:
+        var(--tg-theme-bg-color, #fff);
+    }
+
+    .loading {
       min-height: 80vh;
+
       display: flex;
       flex-direction: column;
       justify-content: center;
       align-items: center;
+
       text-align: center;
       padding: 30px;
     }
 
     .spinner {
-      width: 36px;
-      height: 36px;
-      border: 4px solid #ddd;
-      border-top-color: #111;
+      width: 38px;
+      height: 38px;
+
+      border:
+        4px solid #ddd;
+
+      border-top-color:
+        #111;
+
       border-radius: 50%;
-      animation: spin .8s linear infinite;
-      margin-bottom: 18px;
+
+      animation:
+        spin .8s linear infinite;
+
+      margin-bottom: 17px;
     }
 
     @keyframes spin {
-      to { transform: rotate(360deg); }
+      to {
+        transform:
+          rotate(360deg);
+      }
     }
 
-    .debug {
-      margin-top: 18px;
-      font-size: 12px;
-      opacity: .6;
-      word-break: break-word;
+    .error {
+      margin: 30px 18px;
+
+      background:
+        var(--tg-theme-bg-color, #fff);
+
+      border-radius: 20px;
+      padding: 22px;
     }
+
+    .error-title {
+      color: #d32f2f;
+
+      font-size: 21px;
+      font-weight: 800;
+
+      margin-bottom: 12px;
+    }
+
+    .error-text {
+      font-size: 14px;
+      line-height: 1.5;
+
+      word-break: break-word;
+      white-space: pre-wrap;
+    }
+
   </style>
 </head>
 
+
 <body>
-  <div id="root">
-    <div class="loading">
-      <div class="spinner"></div>
-      <b>Загрузка бюджета...</b>
-    </div>
+
+<div id="root">
+
+  <div class="loading">
+
+    <div class="spinner"></div>
+
+    <b>
+      Загрузка бюджета...
+    </b>
+
   </div>
 
-  <script>
-    const tg = window.Telegram?.WebApp;
-    const root = document.getElementById('root');
+</div>
+
+
+<div
+  id="modal"
+  class="modal"
+  onclick="modalBackground(event)"
+>
+
+  <div class="modal-sheet">
+
+    <div
+      id="modalTitle"
+      class="modal-title"
+    >
+      Новая операция
+    </div>
+
+
+    <input
+      id="amount"
+      type="number"
+      inputmode="decimal"
+      step="0.01"
+      placeholder="Сумма"
+    >
+
+
+    <select
+      id="category"
+    ></select>
+
+
+    <input
+      id="note"
+      type="text"
+      maxlength="200"
+      placeholder="Комментарий — необязательно"
+    >
+
+
+    <button
+      class="primary"
+      onclick="saveTransaction()"
+    >
+      Сохранить
+    </button>
+
+
+    <button
+      class="secondary"
+      onclick="closeModal()"
+    >
+      Отмена
+    </button>
+
+  </div>
+
+</div>
+
+
+<script>
+
+const API_URL =
+  "https://yifbvkpbbxtthatzrvoi.supabase.co/functions/v1/budget-api";
+
+
+const tg =
+  window.Telegram?.WebApp;
+
+
+const root =
+  document.getElementById(
+    "root"
+  );
+
+
+let initData = "";
+
+let state = null;
+
+let currentType =
+  "expense";
+
+
+const expenseCategories = [
+  "Продукты",
+  "Дом",
+  "Ремонт",
+  "Транспорт",
+  "Кафе и рестораны",
+  "Здоровье",
+  "Покупки",
+  "Развлечения",
+  "Коммунальные",
+  "Подписки",
+  "Путешествия",
+  "Другое"
+];
+
+
+const incomeCategories = [
+  "Зарплата",
+  "Дополнительный доход",
+  "Возврат",
+  "Перевод",
+  "Продажа",
+  "Другое"
+];
+
+
+// =====================================================
+// START
+// =====================================================
+
+async function startApp() {
+
+  try {
 
     if (!tg) {
-      showError('Telegram WebApp API не загрузился.');
-    } else {
-      tg.ready();
-      tg.expand();
 
-      startApp();
+      showError(
+        "Telegram WebApp API не загрузился."
+      );
+
+      return;
     }
 
-    function startApp() {
-      const initData = tg.initData || '';
-      const user = tg.initDataUnsafe?.user || null;
 
-      if (!initData) {
-        showError(
-          'Telegram не передал initData. Открой приложение именно через кнопку Mini App в Telegram.'
-        );
-        return;
+    tg.ready();
+
+    tg.expand();
+
+
+    initData =
+      tg.initData || "";
+
+
+    if (!initData) {
+
+      showError(
+        "Telegram не передал данные авторизации.\n\nОткрой приложение через кнопку «Открыть бюджет» в Telegram."
+      );
+
+      return;
+    }
+
+
+    await loadState();
+
+  } catch (error) {
+
+    showError(
+      error.message ||
+      String(error)
+    );
+
+  }
+
+}
+
+
+// =====================================================
+// API
+// =====================================================
+
+async function api(
+  action,
+  data = {}
+) {
+
+  const response =
+    await fetch(
+      API_URL,
+      {
+        method:
+          "POST",
+
+        headers: {
+          "Content-Type":
+            "application/json"
+        },
+
+        body:
+          JSON.stringify({
+            action:
+              action,
+
+            initData:
+              initData,
+
+            ...data
+          })
+      }
+    );
+
+
+  let result;
+
+
+  try {
+
+    result =
+      await response.json();
+
+  } catch {
+
+    throw new Error(
+      "Backend вернул некорректный ответ"
+    );
+
+  }
+
+
+  if (
+    !response.ok ||
+    result.ok === false
+  ) {
+
+    throw new Error(
+      result.error ||
+      "Ошибка сервера"
+    );
+
+  }
+
+
+  return result;
+}
+
+
+// =====================================================
+// LOAD
+// =====================================================
+
+async function loadState() {
+
+  setLoading(
+    "Загрузка бюджета..."
+  );
+
+
+  try {
+
+    state =
+      await api(
+        "state"
+      );
+
+
+    render();
+
+  } catch (error) {
+
+    showError(
+      error.message ||
+      String(error)
+    );
+
+  }
+
+}
+
+
+// =====================================================
+// RENDER
+// =====================================================
+
+function render() {
+
+  if (!state) {
+
+    showError(
+      "Сервер вернул пустой ответ"
+    );
+
+    return;
+  }
+
+
+  if (
+    !state.authorized
+  ) {
+
+    renderAccess();
+
+    return;
+  }
+
+
+  const maxCategory =
+    state.categories &&
+    state.categories.length
+      ? state.categories[0].amount
+      : 1;
+
+
+  root.innerHTML = `
+
+    <div class="app">
+
+      <div class="header">
+
+        <div>
+
+          <div class="title">
+            Ремонт Бюджет
+          </div>
+
+          <div class="subtitle">
+            ${escapeHtml(
+              state.user.name
+            )}
+          </div>
+
+        </div>
+
+
+        <button
+          class="refresh"
+          onclick="loadState()"
+        >
+          ↻
+        </button>
+
+      </div>
+
+
+      <div class="card balance-card">
+
+        <div class="balance-label">
+          Баланс месяца
+        </div>
+
+
+        <div class="balance-value">
+
+          ${money(
+            state.summary.balance
+          )}
+
+        </div>
+
+
+        <div class="stats">
+
+          <div class="stat">
+
+            <div class="stat-title">
+              Доходы
+            </div>
+
+            <div class="stat-value">
+
+              +${money(
+                state.summary.income
+              )}
+
+            </div>
+
+          </div>
+
+
+          <div class="stat">
+
+            <div class="stat-title">
+              Расходы
+            </div>
+
+            <div class="stat-value">
+
+              −${money(
+                state.summary.expense
+              )}
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <div class="actions">
+
+        <button
+          class="
+            action-btn
+            income-btn
+          "
+          onclick="
+            openModal('income')
+          "
+        >
+          ＋ Доход
+        </button>
+
+
+        <button
+          class="
+            action-btn
+            expense-btn
+          "
+          onclick="
+            openModal('expense')
+          "
+        >
+          − Расход
+        </button>
+
+      </div>
+
+
+      ${
+        state.categories &&
+        state.categories.length
+
+        ? categoriesHtml(
+            maxCategory
+          )
+
+        : ""
       }
 
-      // Пока только проверяем, что настоящий Telegram Mini App работает.
-      // Backend подключим следующим шагом.
 
-      root.innerHTML = `
-        <div class="app">
-          <div class="header">
-            <div>
-              <div class="title">Ремонт Бюджет</div>
-              <div class="subtitle">
-                ${escapeHtml(
-                  user
-                    ? [user.first_name, user.last_name].filter(Boolean).join(' ')
-                    : 'Telegram'
-                )}
-              </div>
-            </div>
-          </div>
+      <div class="card">
 
-          <div class="card balance-card">
-            <div class="balance-label">Общий баланс</div>
-            <div class="balance-value">0 ₽</div>
+        <div class="section-title">
+          Последние операции
+        </div>
 
-            <div class="stats">
-              <div class="stat">
-                <div class="stat-title">Доходы</div>
-                <div class="stat-value">0 ₽</div>
-              </div>
 
-              <div class="stat">
-                <div class="stat-title">Расходы</div>
-                <div class="stat-value">0 ₽</div>
-              </div>
-            </div>
-          </div>
+        ${
+          state.transactions &&
+          state.transactions.length
 
-          <div class="actions">
-            <button class="income-btn" onclick="demoAlert('Доход')">
-              ＋ Доход
-            </button>
+          ? state.transactions
+              .map(
+                transactionHtml
+              )
+              .join("")
 
-            <button class="expense-btn" onclick="demoAlert('Расход')">
-              − Расход
-            </button>
-          </div>
+          : `
 
-          <div class="card">
-            <div class="section-title">Последние операции</div>
-            <div style="opacity:.55;text-align:center;padding:20px">
+            <div class="empty">
               Операций пока нет
             </div>
-          </div>
 
-          <div class="card">
-            <div class="section-title">Статус</div>
+          `
+        }
 
-            <div>
-              Mini App успешно открыт через Telegram.
-            </div>
+      </div>
 
-            <div class="debug">
-              initData получен: ${initData.length} символов
-            </div>
-          </div>
+
+      ${membersHtml()}
+
+    </div>
+
+  `;
+
+}
+
+
+// =====================================================
+// ACCESS
+// =====================================================
+
+function renderAccess() {
+
+  if (
+    state.pending
+  ) {
+
+    root.innerHTML = `
+
+      <div class="app access">
+
+        <h2>
+          Запрос отправлен
+        </h2>
+
+        <p>
+          Владелец бюджета должен
+          подтвердить твой доступ.
+        </p>
+
+        <button
+          class="primary"
+          onclick="loadState()"
+        >
+          Проверить доступ
+        </button>
+
+      </div>
+
+    `;
+
+    return;
+  }
+
+
+  root.innerHTML = `
+
+    <div class="app access">
+
+      <h2>
+        Ремонт Бюджет
+      </h2>
+
+      <p>
+        Для доступа к общему бюджету
+        отправь запрос владельцу.
+      </p>
+
+      <button
+        class="primary"
+        onclick="requestAccess()"
+      >
+        Запросить доступ
+      </button>
+
+    </div>
+
+  `;
+
+}
+
+
+// =====================================================
+// CATEGORY CHART
+// =====================================================
+
+function categoriesHtml(
+  maxCategory
+) {
+
+  return `
+
+    <div class="card">
+
+      <div class="section-title">
+        Расходы по категориям
+      </div>
+
+
+      ${
+        state.categories
+          .slice(0, 8)
+          .map(
+            function(item) {
+
+              const width =
+                Math.max(
+                  5,
+                  item.amount /
+                  maxCategory *
+                  100
+                );
+
+
+              return `
+
+                <div class="category">
+
+                  <div class="category-head">
+
+                    <span>
+
+                      ${escapeHtml(
+                        item.name
+                      )}
+
+                    </span>
+
+                    <b>
+
+                      ${money(
+                        item.amount
+                      )}
+
+                    </b>
+
+                  </div>
+
+
+                  <div class="bar">
+
+                    <div
+                      class="fill"
+                      style="
+                        width:${width}%;
+                      "
+                    ></div>
+
+                  </div>
+
+                </div>
+
+              `;
+
+            }
+          )
+          .join("")
+      }
+
+    </div>
+
+  `;
+
+}
+
+
+// =====================================================
+// TRANSACTIONS
+// =====================================================
+
+function transactionHtml(
+  tx
+) {
+
+  const income =
+    tx.type ===
+    "income";
+
+
+  const date =
+    new Date(
+      tx.createdAt
+    );
+
+
+  return `
+
+    <div class="transaction">
+
+      <div class="tx-left">
+
+        <div class="tx-icon">
+
+          ${income ? "↗" : "↙"}
+
         </div>
-      `;
-    }
 
-    function demoAlert(type) {
-      tg.showAlert(
-        type + ': backend подключим следующим шагом.'
+
+        <div>
+
+          <div class="tx-category">
+
+            ${escapeHtml(
+              tx.category
+            )}
+
+          </div>
+
+
+          ${
+            tx.note
+
+            ? `
+
+              <div class="tx-note">
+
+                ${escapeHtml(
+                  tx.note
+                )}
+
+              </div>
+
+            `
+
+            : ""
+          }
+
+
+          <div class="tx-meta">
+
+            ${date.toLocaleDateString(
+              "ru-RU"
+            )}
+
+            ·
+
+            ${escapeHtml(
+              tx.userName
+            )}
+
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <div
+        class="
+          tx-amount
+          ${income ? "green" : "red"}
+        "
+      >
+
+        ${income ? "+" : "−"}
+
+        ${money(
+          tx.amount
+        )}
+
+      </div>
+
+    </div>
+
+  `;
+
+}
+
+
+// =====================================================
+// MEMBERS
+// =====================================================
+
+function membersHtml() {
+
+  let html = `
+
+    <div class="card">
+
+      <div class="section-title">
+        Участники
+      </div>
+
+  `;
+
+
+  (
+    state.members || []
+  ).forEach(
+    function(member) {
+
+      html += `
+
+        <div class="member">
+
+          <div>
+
+            <div class="member-name">
+
+              ${escapeHtml(
+                member.name
+              )}
+
+            </div>
+
+            <div class="member-role">
+
+              ${
+                member.role ===
+                "owner"
+                  ? "Владелец"
+                  : "Участник"
+              }
+
+            </div>
+
+          </div>
+
+        </div>
+
+      `;
+
+    }
+  );
+
+
+  if (
+    state.role ===
+      "owner" &&
+    state.pendingRequests &&
+    state.pendingRequests.length
+  ) {
+
+    html += `
+
+      <div
+        class="section-title"
+        style="
+          margin-top:22px;
+        "
+      >
+        Запросы на доступ
+      </div>
+
+    `;
+
+
+    state.pendingRequests
+      .forEach(
+        function(request) {
+
+          html += `
+
+            <div class="member">
+
+              <div>
+
+                <div class="member-name">
+
+                  ${escapeHtml(
+                    request.name
+                  )}
+
+                </div>
+
+                <div class="member-role">
+
+                  ${
+                    request.username
+
+                    ? "@" +
+                      escapeHtml(
+                        request.username
+                      )
+
+                    : "Telegram"
+                  }
+
+                </div>
+
+              </div>
+
+
+              <div class="request-buttons">
+
+                <button
+                  class="
+                    small-btn
+                    approve
+                  "
+                  onclick="
+                    approveAccess(
+                      '${request.telegram_id}'
+                    )
+                  "
+                >
+                  ✓
+                </button>
+
+
+                <button
+                  class="
+                    small-btn
+                    deny
+                  "
+                  onclick="
+                    denyAccess(
+                      '${request.telegram_id}'
+                    )
+                  "
+                >
+                  ✕
+                </button>
+
+              </div>
+
+            </div>
+
+          `;
+
+        }
       );
+
+  }
+
+
+  html +=
+    "</div>";
+
+
+  return html;
+}
+
+
+// =====================================================
+// ADD OPERATION
+// =====================================================
+
+function openModal(type) {
+
+  currentType =
+    type;
+
+
+  document
+    .getElementById(
+      "modalTitle"
+    )
+    .innerText =
+      type ===
+      "income"
+
+        ? "Добавить доход"
+
+        : "Добавить расход";
+
+
+  const categories =
+    type === "income"
+
+      ? incomeCategories
+
+      : expenseCategories;
+
+
+  document
+    .getElementById(
+      "category"
+    )
+    .innerHTML =
+      categories
+        .map(
+          category =>
+            `
+
+              <option
+                value="${escapeHtml(category)}"
+              >
+
+                ${escapeHtml(category)}
+
+              </option>
+
+            `
+        )
+        .join("");
+
+
+  document
+    .getElementById(
+      "amount"
+    )
+    .value = "";
+
+
+  document
+    .getElementById(
+      "note"
+    )
+    .value = "";
+
+
+  document
+    .getElementById(
+      "modal"
+    )
+    .classList
+    .add(
+      "open"
+    );
+
+}
+
+
+function closeModal() {
+
+  document
+    .getElementById(
+      "modal"
+    )
+    .classList
+    .remove(
+      "open"
+    );
+
+}
+
+
+function modalBackground(
+  event
+) {
+
+  if (
+    event.target.id ===
+    "modal"
+  ) {
+
+    closeModal();
+
+  }
+
+}
+
+
+async function saveTransaction() {
+
+  const amount =
+    Number(
+      document
+        .getElementById(
+          "amount"
+        )
+        .value
+    );
+
+
+  const category =
+    document
+      .getElementById(
+        "category"
+      )
+      .value;
+
+
+  const note =
+    document
+      .getElementById(
+        "note"
+      )
+      .value;
+
+
+  if (
+    !Number.isFinite(
+      amount
+    ) ||
+    amount <= 0
+  ) {
+
+    alertMessage(
+      "Введите сумму"
+    );
+
+    return;
+  }
+
+
+  try {
+
+    closeModal();
+
+    setLoading(
+      "Сохраняем..."
+    );
+
+
+    state =
+      await api(
+        "add_transaction",
+        {
+          type:
+            currentType,
+
+          amount:
+            amount,
+
+          category:
+            category,
+
+          note:
+            note
+        }
+      );
+
+
+    render();
+
+
+    if (
+      tg.HapticFeedback
+    ) {
+
+      tg.HapticFeedback
+        .notificationOccurred(
+          "success"
+        );
+
     }
 
-    function showError(message) {
-      root.innerHTML = `
-        <div class="error">
-          <h2>Ошибка запуска</h2>
-          <div>${escapeHtml(message)}</div>
-        </div>
-      `;
-    }
+  } catch (error) {
 
-    function escapeHtml(text) {
-      return String(text ?? '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#039;');
+    showError(
+      error.message
+    );
+
+  }
+
+}
+
+
+// =====================================================
+// ACCESS ACTIONS
+// =====================================================
+
+async function requestAccess() {
+
+  try {
+
+    setLoading(
+      "Отправляем запрос..."
+    );
+
+
+    state =
+      await api(
+        "request_access"
+      );
+
+
+    render();
+
+  } catch (error) {
+
+    showError(
+      error.message
+    );
+
+  }
+
+}
+
+
+async function approveAccess(
+  telegramId
+) {
+
+  try {
+
+    setLoading(
+      "Подтверждаем..."
+    );
+
+
+    state =
+      await api(
+        "approve_access",
+        {
+          telegramId:
+            telegramId
+        }
+      );
+
+
+    render();
+
+  } catch (error) {
+
+    showError(
+      error.message
+    );
+
+  }
+
+}
+
+
+async function denyAccess(
+  telegramId
+) {
+
+  try {
+
+    setLoading(
+      "Отклоняем..."
+    );
+
+
+    state =
+      await api(
+        "deny_access",
+        {
+          telegramId:
+            telegramId
+        }
+      );
+
+
+    render();
+
+  } catch (error) {
+
+    showError(
+      error.message
+    );
+
+  }
+
+}
+
+
+// =====================================================
+// UI
+// =====================================================
+
+function setLoading(text) {
+
+  root.innerHTML = `
+
+    <div class="loading">
+
+      <div class="spinner"></div>
+
+      <b>
+        ${escapeHtml(text)}
+      </b>
+
+    </div>
+
+  `;
+
+}
+
+
+function showError(message) {
+
+  root.innerHTML = `
+
+    <div class="error">
+
+      <div class="error-title">
+        Ошибка
+      </div>
+
+      <div class="error-text">
+
+        ${escapeHtml(
+          message
+        )}
+
+      </div>
+
+
+      <button
+        class="primary"
+        style="margin-top:20px;"
+        onclick="loadState()"
+      >
+        Попробовать снова
+      </button>
+
+    </div>
+
+  `;
+
+}
+
+
+function alertMessage(message) {
+
+  if (
+    tg &&
+    typeof tg.showAlert ===
+      "function"
+  ) {
+
+    tg.showAlert(
+      message
+    );
+
+  } else {
+
+    alert(
+      message
+    );
+
+  }
+
+}
+
+
+function money(value) {
+
+  return Number(
+    value || 0
+  ).toLocaleString(
+    "ru-RU",
+    {
+      maximumFractionDigits: 2
     }
-  </script>
+  ) + " ₽";
+
+}
+
+
+function escapeHtml(text) {
+
+  return String(
+    text == null
+      ? ""
+      : text
+  )
+
+  .replace(
+    /&/g,
+    "&amp;"
+  )
+
+  .replace(
+    /</g,
+    "&lt;"
+  )
+
+  .replace(
+    />/g,
+    "&gt;"
+  )
+
+  .replace(
+    /"/g,
+    "&quot;"
+  )
+
+  .replace(
+    /'/g,
+    "&#039;"
+  );
+
+}
+
+
+// =====================================================
+// RUN
+// =====================================================
+
+startApp();
+
+</script>
+
 </body>
 </html>

@@ -358,6 +358,7 @@
       color: #d3c7c8;
       line-height: 1.5;
       overflow-wrap: anywhere;
+      white-space: pre-wrap;
     }
 
     .access {
@@ -462,9 +463,11 @@
 <body>
 
 <div id="root">
+
   <div class="loading">
     Загрузка бюджета...
   </div>
+
 </div>
 
 <div
@@ -482,7 +485,7 @@
 <script>
 
 const API_URL =
-  "https://yifbvkpbbxtthatzrvoi.supabase.co/functions/v1/budget-api-v2";
+  "https://yifbvkpbbxtthatzrvoi.supabase.co/functions/v1/budget-api-v3";
 
 
 const tg =
@@ -551,8 +554,7 @@ async function startApp() {
   } catch (error) {
 
     showError(
-      error.message ||
-      String(error)
+      normalizeError(error)
     );
   }
 }
@@ -567,39 +569,57 @@ async function api(
   data = {}
 ) {
 
-  const response =
-    await fetch(
-      API_URL,
-      {
-        method: "POST",
+  let response;
 
-        headers: {
-          "Content-Type":
-            "application/json",
-        },
+  try {
 
-        body:
-          JSON.stringify({
-            action,
-            initData,
-            ...data,
-          }),
-      }
+    response =
+      await fetch(
+        API_URL,
+        {
+          method: "POST",
+
+          headers: {
+            "Content-Type":
+              "application/json",
+          },
+
+          body:
+            JSON.stringify({
+              action,
+              initData,
+              ...data,
+            }),
+        }
+      );
+
+  } catch (error) {
+
+    throw new Error(
+      "Не удалось подключиться к backend: " +
+      normalizeError(error)
     );
+  }
+
+
+  const raw =
+    await response.text();
 
 
   let result;
 
-
   try {
 
     result =
-      await response.json();
+      JSON.parse(raw);
 
   } catch {
 
     throw new Error(
-      "Сервер вернул некорректный ответ"
+      "Backend вернул не JSON.\nHTTP " +
+      response.status +
+      "\n" +
+      raw
     );
   }
 
@@ -610,8 +630,10 @@ async function api(
   ) {
 
     throw new Error(
-      result.error ||
-      "Ошибка сервера"
+      normalizeError(
+        result.error ||
+        result
+      )
     );
   }
 
@@ -642,8 +664,7 @@ async function loadState() {
   } catch (error) {
 
     showError(
-      error.message ||
-      String(error)
+      normalizeError(error)
     );
   }
 }
@@ -748,10 +769,13 @@ function renderHome() {
           class="action income"
           onclick="openOperationModal('income')"
         >
+
           <span class="action-icon">
             ＋
           </span>
+
           Доход
+
         </button>
 
 
@@ -759,10 +783,13 @@ function renderHome() {
           class="action expense"
           onclick="openOperationModal('expense')"
         >
+
           <span class="action-icon">
             −
           </span>
+
           Расход
+
         </button>
 
 
@@ -770,10 +797,13 @@ function renderHome() {
           class="action conversion"
           onclick="openConversionModal()"
         >
+
           <span class="action-icon">
             ⇄
           </span>
+
           Конвертация
+
         </button>
 
       </div>
@@ -1187,7 +1217,7 @@ async function saveOperation(kind) {
   } catch (error) {
 
     showError(
-      error.message
+      normalizeError(error)
     );
   }
 }
@@ -1410,7 +1440,7 @@ async function saveConversion() {
   } catch (error) {
 
     showError(
-      error.message
+      normalizeError(error)
     );
   }
 }
@@ -1681,7 +1711,7 @@ async function requestAccess() {
   } catch (error) {
 
     showError(
-      error.message
+      normalizeError(error)
     );
   }
 }
@@ -1712,7 +1742,7 @@ async function approveAccess(
   } catch (error) {
 
     showError(
-      error.message
+      normalizeError(error)
     );
   }
 }
@@ -1743,7 +1773,7 @@ async function denyAccess(
   } catch (error) {
 
     showError(
-      error.message
+      normalizeError(error)
     );
   }
 }
@@ -1943,6 +1973,65 @@ function formatRate(value) {
         6,
     }
   );
+}
+
+
+function normalizeError(error) {
+
+  if (!error) {
+    return "Неизвестная ошибка";
+  }
+
+
+  if (
+    typeof error === "string"
+  ) {
+    return error;
+  }
+
+
+  if (
+    error instanceof Error
+  ) {
+    return error.message;
+  }
+
+
+  if (
+    typeof error === "object"
+  ) {
+
+    const parts = [
+      error.message,
+      error.details,
+      error.hint,
+      error.code,
+    ]
+      .filter(Boolean)
+      .map(String);
+
+
+    if (parts.length) {
+      return parts.join("\n");
+    }
+
+
+    try {
+
+      return JSON.stringify(
+        error,
+        null,
+        2
+      );
+
+    } catch {
+
+      return String(error);
+    }
+  }
+
+
+  return String(error);
 }
 
 

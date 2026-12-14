@@ -3,690 +3,660 @@
 
 <head>
 
-  <meta charset="UTF-8">
-
-  <meta
-    name="viewport"
-    content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no"
-  >
-
-  <title>Ремонт Бюджет</title>
-
-  <script src="https://telegram.org/js/telegram-web-app.js"></script>
-
-  <style>
-
-    * {
-      box-sizing: border-box;
-    }
-
-    html,
-    body {
-      margin: 0;
-      min-height: 100%;
-      font-family:
-        -apple-system,
-        BlinkMacSystemFont,
-        "Segoe UI",
-        Roboto,
-        Arial,
-        sans-serif;
-      background: #101116;
-      color: #f7f7f8;
-    }
-
-    body {
-      padding-bottom: 30px;
-    }
-
-    .app {
-      width: 100%;
-      max-width: 620px;
-      margin: 0 auto;
-      padding: 20px;
-    }
-
-    .header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 24px;
-    }
-
-    .title {
-      font-size: 27px;
-      font-weight: 800;
-    }
-
-    .subtitle {
-      font-size: 12px;
-      opacity: .45;
-      margin-top: 5px;
-      letter-spacing: 2px;
-    }
-
-    .icon-button {
-      width: 46px;
-      height: 46px;
-      border: 1px solid #303138;
-      border-radius: 15px;
-      background: #191a20;
-      color: white;
-      font-size: 20px;
-    }
-
-    .balances {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      margin-bottom: 16px;
-    }
-
-    .balance-card {
-      background:
-        linear-gradient(
-          145deg,
-          #242126,
-          #191a1f
-        );
-      border: 1px solid #343138;
-      border-radius: 22px;
-      padding: 19px 16px;
-    }
-
-    .balance-name {
-      font-size: 13px;
-      opacity: .65;
-      margin-bottom: 8px;
-    }
-
-    .balance-value {
-      font-size: 30px;
-      font-weight: 800;
-      white-space: nowrap;
-    }
-
-    .balance-currency {
-      font-size: 14px;
-      opacity: .75;
-      margin-left: 4px;
-    }
-
-    .actions {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 9px;
-      margin-bottom: 28px;
-    }
-
-    button {
-      font-family: inherit;
-      border: none;
-      cursor: pointer;
-    }
-
-    .action {
-      min-height: 78px;
-      border-radius: 18px;
-      font-size: 13px;
-      font-weight: 800;
-      padding: 10px 4px;
-    }
-
-    .action-icon {
-      display: block;
-      font-size: 23px;
-      margin-bottom: 7px;
-    }
-
-    .income {
-      background: #dff7e7;
-      color: #13753c;
-    }
-
-    .expense {
-      background: #ffe3e5;
-      color: #b8272e;
-    }
-
-    .conversion {
-      background: #e7e0fa;
-      color: #51338e;
-    }
-
-    .section-title {
-      font-size: 20px;
-      font-weight: 800;
-      margin: 0 0 14px 2px;
-    }
-
-    .operations-card {
-      background: #181920;
-      border: 1px solid #303138;
-      border-radius: 22px;
-      overflow: hidden;
-      margin-bottom: 14px;
-    }
-
-    .operation {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 12px;
-      padding: 16px;
-      border-bottom: 1px solid #2c2d33;
-    }
-
-    .operation:last-child {
-      border-bottom: none;
-    }
-
-    .operation-main {
-      min-width: 0;
-      flex: 1;
-    }
-
-    .operation-value {
-      font-size: 17px;
-      font-weight: 800;
-    }
-
-    .operation-comment {
-      margin-top: 4px;
-      color: #c9c9cd;
-      font-size: 14px;
-      overflow-wrap: anywhere;
-    }
-
-    .operation-date {
-      font-size: 12px;
-      color: #898a91;
-      white-space: nowrap;
-      padding-top: 3px;
-    }
-
-    .positive {
-      color: #4fc47a;
-    }
-
-    .negative {
-      color: #ee6d73;
-    }
-
-    .conversion-text {
-      color: #b6a2ee;
-    }
-
-    .history-button {
-      width: 100%;
-      min-height: 58px;
-      border-radius: 17px;
-      background: #24252c;
-      border: 1px solid #363740;
-      color: white;
-      font-size: 16px;
-      font-weight: 800;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 0 18px;
-    }
-
-    .empty {
-      padding: 28px 16px;
-      text-align: center;
-      color: #787980;
-      font-size: 14px;
-    }
-
-    .back-button {
-      background: transparent;
-      color: white;
-      font-size: 17px;
-      font-weight: 700;
-      padding: 5px 0;
-      margin-bottom: 14px;
-    }
-
-    .modal {
-      position: fixed;
-      inset: 0;
-      display: none;
-      justify-content: center;
-      align-items: flex-end;
-      background: rgba(0,0,0,.62);
-      z-index: 100;
-    }
-
-    .modal.open {
-      display: flex;
-    }
-
-    .sheet {
-      width: 100%;
-      max-width: 620px;
-      background: #191a20;
-      border-radius: 26px 26px 0 0;
-      padding: 23px 20px 30px;
-      border-top: 1px solid #33343b;
-    }
-
-    .sheet-title {
-      font-size: 22px;
-      font-weight: 800;
-      margin-bottom: 18px;
-    }
-
-    label {
-      display: block;
-      margin: 13px 0 7px;
-      font-size: 13px;
-      color: #aaaab0;
-    }
-
-    input,
-    select,
-    textarea {
-      width: 100%;
-      border: 1px solid #3b3c44;
-      border-radius: 14px;
-      background: #24252c;
-      color: white;
-      padding: 14px;
-      font-family: inherit;
-      font-size: 16px;
-      outline: none;
-    }
-
-    textarea {
-      min-height: 86px;
-      resize: vertical;
-    }
-
-    input[readonly] {
-      opacity: .75;
-    }
-
-    .save {
-      width: 100%;
-      min-height: 52px;
-      margin-top: 18px;
-      border-radius: 15px;
-      background: #f4f4f5;
-      color: #111217;
-      font-size: 16px;
-      font-weight: 800;
-    }
-
-    .cancel {
-      width: 100%;
-      min-height: 48px;
-      margin-top: 9px;
-      border-radius: 15px;
-      background: #292a31;
-      color: #dadade;
-      font-size: 15px;
-      font-weight: 700;
-    }
-
-    .loading {
-      min-height: 70vh;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      color: #9d9ea5;
-      text-align: center;
-      padding: 30px;
-    }
-
-    .error {
-      margin: 35px 20px;
-      padding: 20px;
-      border-radius: 20px;
-      background: #20191b;
-      border: 1px solid #4d292c;
-    }
-
-    .error-title {
-      color: #ef6c72;
-      font-weight: 800;
-      font-size: 20px;
-      margin-bottom: 10px;
-    }
-
-    .error-text {
-      color: #d3c7c8;
-      line-height: 1.5;
-      overflow-wrap: anywhere;
-      white-space: pre-wrap;
-    }
-
-    .access {
-      padding-top: 70px;
-      text-align: center;
-    }
-
-    .access h2 {
-      font-size: 27px;
-    }
-
-    .access p {
-      color: #9c9da4;
-      line-height: 1.5;
-      margin-bottom: 22px;
-    }
-
-    .primary {
-      width: 100%;
-      min-height: 54px;
-      border-radius: 15px;
-      background: #f2f2f3;
-      color: #111;
-      font-size: 16px;
-      font-weight: 800;
-    }
-
-    .settings-list {
-      background: #181920;
-      border: 1px solid #303138;
-      border-radius: 20px;
-      overflow: hidden;
-    }
-
-    .person {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      padding: 15px;
-      border-bottom: 1px solid #2d2e35;
-    }
-
-    .person:last-child {
-      border-bottom: none;
-    }
-
-    .person-name {
-      font-weight: 700;
-    }
-
-    .person-subtitle {
-      font-size: 12px;
-      color: #85868c;
-      margin-top: 3px;
-    }
-
-    .approval-buttons {
-      display: flex;
-      gap: 6px;
-    }
-
-    .approve,
-    .deny {
-      width: 38px;
-      height: 38px;
-      border-radius: 11px;
-      font-size: 16px;
-      font-weight: 800;
-    }
-
-    .approve {
-      background: #dff7e7;
-      color: #13753c;
-    }
-
-    .deny {
-      background: #ffe3e5;
-      color: #b8272e;
-    }
-
-    @media (max-width: 390px) {
-
-      .app {
-        padding: 16px;
-      }
-
-      .balance-value {
-        font-size: 25px;
-      }
-
-      .action {
-        min-height: 72px;
-        font-size: 11px;
-      }
-    }
-
-  </style>
+<meta charset="UTF-8">
+
+<meta
+  name="viewport"
+  content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no"
+>
+
+<title>Ремонт Бюджет</title>
+
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+
+<style>
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  font-family:
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    Roboto,
+    Arial,
+    sans-serif;
+  background: #101116;
+  color: #f7f7f8;
+}
+
+body {
+  padding-bottom: 30px;
+}
+
+.app {
+  width: 100%;
+  max-width: 620px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.title {
+  font-size: 27px;
+  font-weight: 800;
+}
+
+.subtitle {
+  font-size: 12px;
+  opacity: .45;
+  margin-top: 5px;
+  letter-spacing: 2px;
+}
+
+button {
+  font-family: inherit;
+  border: none;
+  cursor: pointer;
+}
+
+.icon-button {
+  width: 46px;
+  height: 46px;
+  border: 1px solid #303138;
+  border-radius: 15px;
+  background: #191a20;
+  color: white;
+  font-size: 20px;
+}
+
+.balances {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.balance-card {
+  background:
+    linear-gradient(
+      145deg,
+      #242126,
+      #191a1f
+    );
+  border: 1px solid #343138;
+  border-radius: 22px;
+  padding: 19px 16px;
+}
+
+.balance-name {
+  font-size: 13px;
+  opacity: .65;
+  margin-bottom: 8px;
+}
+
+.balance-value {
+  font-size: 30px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.balance-currency {
+  font-size: 14px;
+  opacity: .75;
+}
+
+.actions {
+  display: grid;
+  grid-template-columns:
+    repeat(3, 1fr);
+  gap: 9px;
+  margin-bottom: 28px;
+}
+
+.action {
+  min-height: 78px;
+  border-radius: 18px;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.action-icon {
+  display: block;
+  font-size: 23px;
+  margin-bottom: 7px;
+}
+
+.income {
+  background: #dff7e7;
+  color: #13753c;
+}
+
+.expense {
+  background: #ffe3e5;
+  color: #b8272e;
+}
+
+.conversion {
+  background: #e7e0fa;
+  color: #51338e;
+}
+
+.section-title {
+  font-size: 20px;
+  font-weight: 800;
+  margin: 0 0 14px 2px;
+}
+
+.operations-card {
+  background: #181920;
+  border: 1px solid #303138;
+  border-radius: 22px;
+  overflow: hidden;
+  margin-bottom: 14px;
+}
+
+.operation {
+  padding: 16px;
+  border-bottom:
+    1px solid #2c2d33;
+}
+
+.operation:last-child {
+  border-bottom: none;
+}
+
+.operation-top {
+  display: flex;
+  justify-content:
+    space-between;
+  gap: 10px;
+}
+
+.operation-value {
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.operation-date {
+  font-size: 12px;
+  color: #898a91;
+  white-space: nowrap;
+}
+
+.operation-comment {
+  margin-top: 5px;
+  color: #c9c9cd;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.positive {
+  color: #4fc47a;
+}
+
+.negative {
+  color: #ee6d73;
+}
+
+.conversion-text {
+  color: #b6a2ee;
+}
+
+.operation-tools {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.small-button {
+  background: #292a31;
+  color: #ddd;
+  border-radius: 10px;
+  padding: 8px 11px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.delete-button {
+  color: #f38186;
+}
+
+.history-button,
+.secondary-button {
+  width: 100%;
+  min-height: 56px;
+  border-radius: 17px;
+  background: #24252c;
+  border: 1px solid #363740;
+  color: white;
+  font-size: 15px;
+  font-weight: 800;
+  padding: 0 18px;
+  margin-bottom: 10px;
+}
+
+.history-button {
+  display: flex;
+  justify-content:
+    space-between;
+  align-items: center;
+}
+
+.back-button {
+  background: transparent;
+  color: white;
+  font-size: 17px;
+  font-weight: 700;
+  padding: 5px 0;
+  margin-bottom: 14px;
+}
+
+.search {
+  margin-bottom: 12px;
+}
+
+.filters {
+  display: flex;
+  gap: 7px;
+  overflow-x: auto;
+  padding-bottom: 8px;
+  margin-bottom: 5px;
+}
+
+.filter {
+  flex: 0 0 auto;
+  border-radius: 20px;
+  padding: 9px 13px;
+  background: #25262d;
+  color: #aaaab0;
+  border: 1px solid #34353d;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.filter.active {
+  background: #f1f1f2;
+  color: #111217;
+}
+
+.modal {
+  position: fixed;
+  inset: 0;
+  display: none;
+  align-items: flex-end;
+  justify-content: center;
+  background: rgba(0,0,0,.62);
+  z-index: 100;
+}
+
+.modal.open {
+  display: flex;
+}
+
+.sheet {
+  width: 100%;
+  max-width: 620px;
+  background: #191a20;
+  border-radius:
+    26px 26px 0 0;
+  padding: 23px 20px 30px;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.sheet-title {
+  font-size: 22px;
+  font-weight: 800;
+  margin-bottom: 18px;
+}
+
+label {
+  display: block;
+  margin: 13px 0 7px;
+  font-size: 13px;
+  color: #aaaab0;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  border:
+    1px solid #3b3c44;
+  border-radius: 14px;
+  background: #24252c;
+  color: white;
+  padding: 14px;
+  font-family: inherit;
+  font-size: 16px;
+  outline: none;
+}
+
+textarea {
+  min-height: 86px;
+}
+
+input[readonly] {
+  opacity: .75;
+}
+
+.save {
+  width: 100%;
+  min-height: 52px;
+  margin-top: 18px;
+  border-radius: 15px;
+  background: #f4f4f5;
+  color: #111217;
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.cancel {
+  width: 100%;
+  min-height: 48px;
+  margin-top: 9px;
+  border-radius: 15px;
+  background: #292a31;
+  color: #dadade;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.settings-list {
+  background: #181920;
+  border:
+    1px solid #303138;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.person {
+  display: flex;
+  justify-content:
+    space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 15px;
+  border-bottom:
+    1px solid #2d2e35;
+}
+
+.person:last-child {
+  border-bottom: none;
+}
+
+.person-name {
+  font-weight: 700;
+}
+
+.person-subtitle {
+  font-size: 12px;
+  color: #85868c;
+  margin-top: 3px;
+}
+
+.approval-buttons {
+  display: flex;
+  gap: 6px;
+}
+
+.approve,
+.deny,
+.remove-member {
+  min-width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  font-weight: 800;
+}
+
+.approve {
+  background: #dff7e7;
+  color: #13753c;
+}
+
+.deny,
+.remove-member {
+  background: #ffe3e5;
+  color: #b8272e;
+}
+
+.remove-member {
+  padding: 0 11px;
+}
+
+.empty,
+.loading {
+  text-align: center;
+  color: #898a91;
+  padding: 28px;
+}
+
+.loading {
+  min-height: 70vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.error {
+  margin: 35px 20px;
+  padding: 20px;
+  border-radius: 20px;
+  background: #20191b;
+  border: 1px solid #4d292c;
+}
+
+.error-title {
+  color: #ef6c72;
+  font-weight: 800;
+  font-size: 20px;
+}
+
+.error-text {
+  margin-top: 10px;
+  line-height: 1.5;
+}
+
+.access {
+  padding-top: 70px;
+  text-align: center;
+}
+
+.primary {
+  width: 100%;
+  min-height: 54px;
+  border-radius: 15px;
+  background: #f2f2f3;
+  color: #111;
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.export-grid {
+  display: grid;
+  grid-template-columns:
+    1fr 1fr;
+  gap: 9px;
+  margin-top: 15px;
+}
+
+</style>
 
 </head>
 
 <body>
 
 <div id="root">
-
   <div class="loading">
     Загрузка бюджета...
   </div>
-
 </div>
 
 <div
   id="modal"
   class="modal"
 >
-
   <div
     id="sheet"
     class="sheet"
   ></div>
-
 </div>
 
 <script>
 
 const API_URL =
-  "https://yifbvkpbbxtthatzrvoi.supabase.co/functions/v1/budget-api-v3";
-
+  "https://yifbvkpbbxtthatzrvoi.supabase.co/functions/v1/budget-api-v4";
 
 const tg =
   window.Telegram?.WebApp;
 
-
 const root =
-  document.getElementById("root");
-
+  document.getElementById(
+    "root"
+  );
 
 const modal =
-  document.getElementById("modal");
-
+  document.getElementById(
+    "modal"
+  );
 
 const sheet =
-  document.getElementById("sheet");
-
+  document.getElementById(
+    "sheet"
+  );
 
 let state = null;
-
 let initData = "";
 
+let historyType = "all";
+let historyCurrency = "all";
+let historySearch = "";
 
 startApp();
 
 
-// =====================================================
-// START
-// =====================================================
+// ==========================================
+// START / API
+// ==========================================
 
 async function startApp() {
 
-  try {
-
-    if (!tg) {
-
-      showError(
-        "Telegram WebApp API не загрузился."
-      );
-
-      return;
-    }
-
-
-    tg.ready();
-
-    tg.expand();
-
-
-    initData =
-      tg.initData || "";
-
-
-    if (!initData) {
-
-      showError(
-        "Telegram не передал данные авторизации. Открой приложение через кнопку бота."
-      );
-
-      return;
-    }
-
-
-    await loadState();
-
-  } catch (error) {
-
+  if (!tg) {
     showError(
-      normalizeError(error)
+      "Telegram WebApp API не загрузился."
     );
+    return;
   }
+
+  tg.ready();
+  tg.expand();
+
+  initData =
+    tg.initData || "";
+
+  if (!initData) {
+    showError(
+      "Открой приложение через Telegram-бота."
+    );
+    return;
+  }
+
+  await loadState();
 }
 
-
-// =====================================================
-// API
-// =====================================================
 
 async function api(
   action,
   data = {}
 ) {
 
-  let response;
-
-  try {
-
-    response =
-      await fetch(
-        API_URL,
-        {
-          method: "POST",
-
-          headers: {
-            "Content-Type":
-              "application/json",
-          },
-
-          body:
-            JSON.stringify({
-              action,
-              initData,
-              ...data,
-            }),
-        }
-      );
-
-  } catch (error) {
-
-    throw new Error(
-      "Не удалось подключиться к backend: " +
-      normalizeError(error)
+  const response =
+    await fetch(
+      API_URL,
+      {
+        method: "POST",
+        headers: {
+          "Content-Type":
+            "application/json",
+        },
+        body:
+          JSON.stringify({
+            action,
+            initData,
+            ...data,
+          }),
+      }
     );
-  }
-
 
   const raw =
     await response.text();
 
-
   let result;
 
   try {
-
     result =
       JSON.parse(raw);
-
   } catch {
-
-    throw new Error(
-      "Backend вернул не JSON.\nHTTP " +
-      response.status +
-      "\n" +
-      raw
-    );
+    throw new Error(raw);
   }
-
 
   if (
     !response.ok ||
     result.ok === false
   ) {
-
     throw new Error(
-      normalizeError(
-        result.error ||
-        result
-      )
+      result.error ||
+      "Ошибка сервера"
     );
   }
-
 
   return result;
 }
 
 
-// =====================================================
-// LOAD
-// =====================================================
-
 async function loadState() {
 
-  showLoading(
-    "Загрузка бюджета..."
-  );
-
+  showLoading();
 
   try {
-
     state =
       await api("state");
-
 
     renderHome();
 
   } catch (error) {
-
     showError(
-      normalizeError(error)
+      error.message
     );
   }
 }
 
 
-// =====================================================
+// ==========================================
 // HOME
-// =====================================================
+// ==========================================
 
 function renderHome() {
 
   if (!state.authorized) {
-
     renderAccess();
-
     return;
   }
 
-
   const operations =
     state.operations || [];
-
 
   root.innerHTML = `
 
@@ -695,7 +665,6 @@ function renderHome() {
       <div class="header">
 
         <div>
-
           <div class="title">
             Ремонт Бюджет
           </div>
@@ -703,9 +672,7 @@ function renderHome() {
           <div class="subtitle">
             ОБЩИЙ БЮДЖЕТ
           </div>
-
         </div>
-
 
         <button
           class="icon-button"
@@ -726,15 +693,12 @@ function renderHome() {
           </div>
 
           <div class="balance-value">
-
             ${money(
               state.balances.BYN
             )}
-
             <span class="balance-currency">
               BYN
             </span>
-
           </div>
 
         </div>
@@ -747,15 +711,12 @@ function renderHome() {
           </div>
 
           <div class="balance-value">
-
             ${money(
               state.balances.EUR
             )}
-
             <span class="balance-currency">
               EUR
             </span>
-
           </div>
 
         </div>
@@ -767,43 +728,44 @@ function renderHome() {
 
         <button
           class="action income"
-          onclick="openOperationModal('income')"
+          onclick="
+            openOperationModal(
+              'income'
+            )
+          "
         >
-
           <span class="action-icon">
             ＋
           </span>
-
           Доход
-
         </button>
 
 
         <button
           class="action expense"
-          onclick="openOperationModal('expense')"
+          onclick="
+            openOperationModal(
+              'expense'
+            )
+          "
         >
-
           <span class="action-icon">
             −
           </span>
-
           Расход
-
         </button>
 
 
         <button
           class="action conversion"
-          onclick="openConversionModal()"
+          onclick="
+            openConversionModal()
+          "
         >
-
           <span class="action-icon">
             ⇄
           </span>
-
           Конвертация
-
         </button>
 
       </div>
@@ -818,17 +780,21 @@ function renderHome() {
 
         ${
           operations.length
-
-          ? operations
-              .slice(0, 5)
-              .map(operationHtml)
-              .join("")
-
-          : `
-            <div class="empty">
-              Операций пока нет
-            </div>
-          `
+            ? operations
+                .slice(0, 5)
+                .map(
+                  operation =>
+                    operationHtml(
+                      operation,
+                      false
+                    )
+                )
+                .join("")
+            : `
+              <div class="empty">
+                Операций пока нет
+              </div>
+            `
         }
 
       </div>
@@ -838,15 +804,10 @@ function renderHome() {
         class="history-button"
         onclick="renderHistory()"
       >
-
         <span>
           История операций
         </span>
-
-        <span>
-          ›
-        </span>
-
+        <span>›</span>
       </button>
 
     </div>
@@ -855,15 +816,11 @@ function renderHome() {
 }
 
 
-// =====================================================
+// ==========================================
 // HISTORY
-// =====================================================
+// ==========================================
 
 function renderHistory() {
-
-  const operations =
-    state.operations || [];
-
 
   root.innerHTML = `
 
@@ -876,143 +833,407 @@ function renderHistory() {
         ‹ Назад
       </button>
 
+      <div class="title">
+        История
+      </div>
 
-      <div class="header">
+      <div
+        style="height:18px"
+      ></div>
 
-        <div>
+      <input
+        class="search"
+        type="search"
+        placeholder="Поиск по комментарию"
+        value="${escapeHtml(
+          historySearch
+        )}"
+        oninput="
+          setHistorySearch(
+            this.value
+          )
+        "
+      >
 
-          <div class="title">
-            История
-          </div>
 
-          <div class="subtitle">
-            ВСЕ ОПЕРАЦИИ
-          </div>
+      <div class="filters">
 
-        </div>
+        ${filterButton(
+          "Все",
+          "type",
+          "all",
+          historyType
+        )}
+
+        ${filterButton(
+          "Доход",
+          "type",
+          "income",
+          historyType
+        )}
+
+        ${filterButton(
+          "Расход",
+          "type",
+          "expense",
+          historyType
+        )}
+
+        ${filterButton(
+          "Конвертация",
+          "type",
+          "conversion",
+          historyType
+        )}
 
       </div>
 
 
-      <div class="operations-card">
+      <div class="filters">
 
-        ${
-          operations.length
+        ${filterButton(
+          "Все валюты",
+          "currency",
+          "all",
+          historyCurrency
+        )}
 
-          ? operations
-              .map(operationHtml)
-              .join("")
+        ${filterButton(
+          "BYN",
+          "currency",
+          "BYN",
+          historyCurrency
+        )}
 
-          : `
-            <div class="empty">
-              Операций пока нет
-            </div>
-          `
-        }
+        ${filterButton(
+          "EUR",
+          "currency",
+          "EUR",
+          historyCurrency
+        )}
+
+      </div>
+
+
+      <div
+        id="historyList"
+        class="operations-card"
+      ></div>
+
+
+      <div class="export-grid">
+
+        <button
+          class="secondary-button"
+          onclick="exportCsv()"
+        >
+          Экспорт CSV
+        </button>
+
+        <button
+          class="secondary-button"
+          onclick="exportBackup()"
+        >
+          Резервная копия
+        </button>
 
       </div>
 
     </div>
 
   `;
+
+  renderHistoryList();
 }
 
 
-// =====================================================
-// OPERATION HTML
-// =====================================================
+function renderHistoryList() {
 
-function operationHtml(operation) {
+  const element =
+    document.getElementById(
+      "historyList"
+    );
+
+  if (!element) return;
+
+  const operations =
+    filteredOperations();
+
+  element.innerHTML =
+    operations.length
+      ? operations
+          .map(
+            operation =>
+              operationHtml(
+                operation,
+                true
+              )
+          )
+          .join("")
+      : `
+        <div class="empty">
+          Ничего не найдено
+        </div>
+      `;
+}
+
+
+function filteredOperations() {
+
+  return (
+    state.operations || []
+  ).filter(operation => {
+
+    if (
+      historyType !== "all" &&
+      operation.kind !==
+        historyType
+    ) {
+      return false;
+    }
+
+
+    if (
+      historyCurrency !== "all"
+    ) {
+
+      if (
+        operation.kind ===
+        "conversion"
+      ) {
+        // Конвертация затрагивает
+        // обе валюты.
+      } else if (
+        operation.currency !==
+        historyCurrency
+      ) {
+        return false;
+      }
+    }
+
+
+    if (historySearch) {
+
+      const search =
+        historySearch
+          .toLowerCase()
+          .trim();
+
+      const comment =
+        String(
+          operation.comment || ""
+        ).toLowerCase();
+
+      if (
+        !comment.includes(
+          search
+        )
+      ) {
+        return false;
+      }
+    }
+
+
+    return true;
+  });
+}
+
+
+function setHistorySearch(value) {
+
+  historySearch = value;
+
+  renderHistoryList();
+}
+
+
+function setFilter(
+  group,
+  value
+) {
+
+  if (
+    group === "type"
+  ) {
+    historyType = value;
+  }
+
+  if (
+    group === "currency"
+  ) {
+    historyCurrency = value;
+  }
+
+  renderHistory();
+}
+
+
+function filterButton(
+  title,
+  group,
+  value,
+  selected
+) {
+
+  return `
+    <button
+      class="
+        filter
+        ${
+          selected === value
+            ? "active"
+            : ""
+        }
+      "
+      onclick="
+        setFilter(
+          '${group}',
+          '${value}'
+        )
+      "
+    >
+      ${title}
+    </button>
+  `;
+}
+
+
+// ==========================================
+// OPERATION CARD
+// ==========================================
+
+function operationHtml(
+  operation,
+  showTools
+) {
+
+  let main = "";
 
   if (
     operation.kind ===
     "conversion"
   ) {
 
-    return `
+    main = `
 
-      <div class="operation">
+      <div class="
+        operation-value
+        conversion-text
+      ">
+        ⇄
+        ${money(
+          operation.eurAmount
+        )}
+        EUR →
+        ${money(
+          operation.bynAmount
+        )}
+        BYN
+      </div>
 
-        <div class="operation-main">
+      <div class="operation-comment">
+        Курс:
+        ${formatRate(
+          operation.rate
+        )}
+      </div>
 
-          <div class="
-            operation-value
-            conversion-text
-          ">
+    `;
 
-            ⇄
-            ${money(operation.eurAmount)}
-            EUR
+  } else {
 
-            →
+    const income =
+      operation.kind ===
+      "income";
 
-            ${money(operation.bynAmount)}
-            BYN
+    main = `
 
-          </div>
+      <div class="
+        operation-value
+        ${
+          income
+            ? "positive"
+            : "negative"
+        }
+      ">
+        ${
+          income
+            ? "+"
+            : "−"
+        }
+        ${money(
+          operation.amount
+        )}
+        ${escapeHtml(
+          operation.currency
+        )}
+      </div>
 
-
-          <div class="operation-comment">
-
-            Курс:
-            ${formatRate(operation.rate)}
-
-          </div>
-
-        </div>
-
-
-        <div class="operation-date">
-
-          ${formatDate(operation.date)}
-
-        </div>
-
+      <div class="operation-comment">
+        ${escapeHtml(
+          operation.comment
+        )}
       </div>
 
     `;
   }
 
 
-  const income =
-    operation.kind ===
-    "income";
+  const tools =
+    showTools &&
+    operation.canManage
+      ? `
+        <div class="operation-tools">
+
+          <button
+            class="small-button"
+            onclick="
+              editOperation(
+                '${operation.id}'
+              )
+            "
+          >
+            Изменить
+          </button>
+
+          <button
+            class="
+              small-button
+              delete-button
+            "
+            onclick="
+              deleteOperation(
+                '${operation.id}'
+              )
+            "
+          >
+            Удалить
+          </button>
+
+        </div>
+      `
+      : "";
 
 
   return `
 
     <div class="operation">
 
-      <div class="operation-main">
+      <div class="operation-top">
 
-        <div class="
-          operation-value
-          ${income ? "positive" : "negative"}
-        ">
-
-          ${income ? "+" : "−"}
-
-          ${money(operation.amount)}
-
-          ${escapeHtml(operation.currency)}
-
+        <div>
+          ${main}
         </div>
 
-
-        <div class="operation-comment">
-
-          ${escapeHtml(operation.comment)}
-
+        <div class="operation-date">
+          ${formatDate(
+            operation.date
+          )}
         </div>
 
       </div>
 
-
-      <div class="operation-date">
-
-        ${formatDate(operation.date)}
-
-      </div>
+      ${tools}
 
     </div>
 
@@ -1020,85 +1241,347 @@ function operationHtml(operation) {
 }
 
 
-// =====================================================
-// INCOME / EXPENSE
-// =====================================================
+// ==========================================
+// ADD INCOME / EXPENSE
+// ==========================================
 
 function openOperationModal(kind) {
-
-  const income =
-    kind === "income";
-
 
   sheet.innerHTML = `
 
     <div class="sheet-title">
 
       ${
-        income
+        kind === "income"
           ? "Добавить доход"
           : "Добавить расход"
       }
 
     </div>
 
+    ${regularForm(
+      kind,
+      null
+    )}
 
-    <label>
-      Сумма
-    </label>
+  `;
+
+  openModal();
+}
+
+
+function regularForm(
+  kind,
+  operation
+) {
+
+  const editing =
+    !!operation;
+
+  return `
+
+    <label>Сумма</label>
 
     <input
       id="operationAmount"
       type="number"
       inputmode="decimal"
       step="0.01"
-      min="0"
-      placeholder="0,00"
+      value="${
+        editing
+          ? operation.amount
+          : ""
+      }"
     >
 
 
-    <label>
-      Валюта
-    </label>
+    <label>Валюта</label>
 
-    <select id="operationCurrency">
-
-      <option value="BYN">
-        BYN — белорусские рубли
+    <select
+      id="operationCurrency"
+    >
+      <option
+        value="BYN"
+        ${
+          operation?.currency ===
+            "BYN" ||
+          !operation
+            ? "selected"
+            : ""
+        }
+      >
+        BYN
       </option>
 
-      <option value="EUR">
-        EUR — евро
+      <option
+        value="EUR"
+        ${
+          operation?.currency ===
+            "EUR"
+            ? "selected"
+            : ""
+        }
+      >
+        EUR
       </option>
-
     </select>
 
 
-    <label>
-      Комментарий
-    </label>
+    <label>Комментарий</label>
 
     <textarea
       id="operationComment"
-      placeholder="Комментарий"
       maxlength="300"
-    ></textarea>
+    >${
+      editing
+        ? escapeHtml(
+            operation.comment
+          )
+        : ""
+    }</textarea>
 
 
-    <label>
-      Дата
-    </label>
+    <label>Дата</label>
 
     <input
       id="operationDate"
       type="date"
-      value="${today()}"
+      value="${
+        editing
+          ? operation.date
+          : today()
+      }"
     >
 
 
     <button
       class="save"
-      onclick="saveOperation('${kind}')"
+      onclick="
+        ${
+          editing
+            ? `saveEditedRegular(
+                '${operation.id}'
+              )`
+            : `saveOperation(
+                '${kind}'
+              )`
+        }
+      "
+    >
+      Сохранить
+    </button>
+
+
+    <button
+      class="cancel"
+      onclick="closeModal()"
+    >
+      Отмена
+    </button>
+
+  `;
+}
+
+
+async function saveOperation(kind) {
+
+  await saveRegularRequest(
+    "add_operation",
+    {
+      kind,
+    }
+  );
+}
+
+
+async function saveEditedRegular(
+  id
+) {
+
+  await saveRegularRequest(
+    "update_operation",
+    {
+      operationId: id,
+    }
+  );
+}
+
+
+async function saveRegularRequest(
+  action,
+  extra
+) {
+
+  const amount =
+    Number(
+      document
+        .getElementById(
+          "operationAmount"
+        )
+        .value
+    );
+
+  const currency =
+    document
+      .getElementById(
+        "operationCurrency"
+      )
+      .value;
+
+  const comment =
+    document
+      .getElementById(
+        "operationComment"
+      )
+      .value
+      .trim();
+
+  const operationDate =
+    document
+      .getElementById(
+        "operationDate"
+      )
+      .value;
+
+
+  if (
+    !amount ||
+    amount <= 0
+  ) {
+    notify(
+      "Введите сумму"
+    );
+    return;
+  }
+
+
+  if (!comment) {
+    notify(
+      "Комментарий обязателен"
+    );
+    return;
+  }
+
+
+  try {
+
+    closeModal();
+
+    showLoading();
+
+    state =
+      await api(
+        action,
+        {
+          ...extra,
+          amount,
+          currency,
+          comment,
+          operationDate,
+        }
+      );
+
+    renderHome();
+
+  } catch (error) {
+    showError(
+      error.message
+    );
+  }
+}
+
+
+// ==========================================
+// CONVERSION
+// ==========================================
+
+function openConversionModal(
+  operation = null
+) {
+
+  sheet.innerHTML = `
+
+    <div class="sheet-title">
+      ${
+        operation
+          ? "Изменить конвертацию"
+          : "Конвертация EUR → BYN"
+      }
+    </div>
+
+
+    <label>
+      Сколько EUR меняем
+    </label>
+
+    <input
+      id="convertEur"
+      type="number"
+      inputmode="decimal"
+      step="0.01"
+      value="${
+        operation
+          ? operation.eurAmount
+          : ""
+      }"
+      oninput="
+        updateConversion()
+      "
+    >
+
+
+    <label>Курс</label>
+
+    <input
+      id="convertRate"
+      type="number"
+      inputmode="decimal"
+      step="0.0001"
+      value="${
+        operation
+          ? operation.rate
+          : ""
+      }"
+      oninput="
+        updateConversion()
+      "
+    >
+
+
+    <label>
+      Получим BYN
+    </label>
+
+    <input
+      id="convertResult"
+      readonly
+    >
+
+
+    <label>Дата</label>
+
+    <input
+      id="convertDate"
+      type="date"
+      value="${
+        operation
+          ? operation.date
+          : today()
+      }"
+    >
+
+
+    <button
+      class="save"
+      onclick="
+        ${
+          operation
+            ? `saveEditedConversion(
+                '${operation.id}'
+              )`
+            : "saveConversion()"
+        }
+      "
     >
       Сохранить
     </button>
@@ -1113,201 +1596,9 @@ function openOperationModal(kind) {
 
   `;
 
-
   openModal();
-}
 
-
-async function saveOperation(kind) {
-
-  const amount =
-    Number(
-      document
-        .getElementById(
-          "operationAmount"
-        )
-        .value
-    );
-
-
-  const currency =
-    document
-      .getElementById(
-        "operationCurrency"
-      )
-      .value;
-
-
-  const comment =
-    document
-      .getElementById(
-        "operationComment"
-      )
-      .value
-      .trim();
-
-
-  const operationDate =
-    document
-      .getElementById(
-        "operationDate"
-      )
-      .value;
-
-
-  if (
-    !Number.isFinite(amount) ||
-    amount <= 0
-  ) {
-
-    notify(
-      "Введите сумму"
-    );
-
-    return;
-  }
-
-
-  if (!comment) {
-
-    notify(
-      "Комментарий обязателен"
-    );
-
-    return;
-  }
-
-
-  if (!operationDate) {
-
-    notify(
-      "Выберите дату"
-    );
-
-    return;
-  }
-
-
-  try {
-
-    closeModal();
-
-    showLoading(
-      "Сохраняем..."
-    );
-
-
-    state =
-      await api(
-        "add_operation",
-        {
-          kind,
-          amount,
-          currency,
-          comment,
-          operationDate,
-        }
-      );
-
-
-    haptic();
-
-    renderHome();
-
-  } catch (error) {
-
-    showError(
-      normalizeError(error)
-    );
-  }
-}
-
-
-// =====================================================
-// CONVERSION
-// =====================================================
-
-function openConversionModal() {
-
-  sheet.innerHTML = `
-
-    <div class="sheet-title">
-      Конвертация EUR → BYN
-    </div>
-
-
-    <label>
-      Сколько EUR меняем
-    </label>
-
-    <input
-      id="convertEur"
-      type="number"
-      inputmode="decimal"
-      step="0.01"
-      min="0"
-      placeholder="0,00"
-      oninput="updateConversion()"
-    >
-
-
-    <label>
-      Курс
-    </label>
-
-    <input
-      id="convertRate"
-      type="number"
-      inputmode="decimal"
-      step="0.0001"
-      min="0"
-      placeholder="Например: 3,42"
-      oninput="updateConversion()"
-    >
-
-
-    <label>
-      Получим BYN
-    </label>
-
-    <input
-      id="convertResult"
-      type="text"
-      value="0 BYN"
-      readonly
-    >
-
-
-    <label>
-      Дата
-    </label>
-
-    <input
-      id="convertDate"
-      type="date"
-      value="${today()}"
-    >
-
-
-    <button
-      class="save"
-      onclick="saveConversion()"
-    >
-      Сохранить конвертацию
-    </button>
-
-
-    <button
-      class="cancel"
-      onclick="closeModal()"
-    >
-      Отмена
-    </button>
-
-  `;
-
-
-  openModal();
+  updateConversion();
 }
 
 
@@ -1319,9 +1610,8 @@ function updateConversion() {
         .getElementById(
           "convertEur"
         )
-        .value
+        ?.value
     ) || 0;
-
 
   const rate =
     Number(
@@ -1329,25 +1619,50 @@ function updateConversion() {
         .getElementById(
           "convertRate"
         )
-        .value
+        ?.value
     ) || 0;
 
-
   const result =
-    eur * rate;
+    document
+      .getElementById(
+        "convertResult"
+      );
 
-
-  document
-    .getElementById(
-      "convertResult"
-    )
-    .value =
-      money(result) +
-      " BYN";
+  if (result) {
+    result.value =
+      `${money(
+        eur * rate
+      )} BYN`;
+  }
 }
 
 
 async function saveConversion() {
+
+  await saveConversionRequest(
+    "convert",
+    {}
+  );
+}
+
+
+async function saveEditedConversion(
+  id
+) {
+
+  await saveConversionRequest(
+    "update_operation",
+    {
+      operationId: id,
+    }
+  );
+}
+
+
+async function saveConversionRequest(
+  action,
+  extra
+) {
 
   const eurAmount =
     Number(
@@ -1358,7 +1673,6 @@ async function saveConversion() {
         .value
     );
 
-
   const rate =
     Number(
       document
@@ -1367,7 +1681,6 @@ async function saveConversion() {
         )
         .value
     );
-
 
   const operationDate =
     document
@@ -1378,37 +1691,23 @@ async function saveConversion() {
 
 
   if (
-    !Number.isFinite(eurAmount) ||
+    !eurAmount ||
     eurAmount <= 0
   ) {
-
     notify(
       "Введите сумму EUR"
     );
-
     return;
   }
 
 
   if (
-    !Number.isFinite(rate) ||
+    !rate ||
     rate <= 0
   ) {
-
     notify(
       "Введите курс"
     );
-
-    return;
-  }
-
-
-  if (!operationDate) {
-
-    notify(
-      "Выберите дату"
-    );
-
     return;
   }
 
@@ -1417,47 +1716,113 @@ async function saveConversion() {
 
     closeModal();
 
-    showLoading(
-      "Сохраняем конвертацию..."
-    );
-
+    showLoading();
 
     state =
       await api(
-        "convert",
+        action,
         {
+          ...extra,
           eurAmount,
           rate,
           operationDate,
         }
       );
 
-
-    haptic();
-
     renderHome();
 
   } catch (error) {
-
     showError(
-      normalizeError(error)
+      error.message
     );
   }
 }
 
 
-// =====================================================
+// ==========================================
+// EDIT / DELETE
+// ==========================================
+
+function editOperation(id) {
+
+  const operation =
+    state.operations.find(
+      item =>
+        item.id === id
+    );
+
+  if (!operation) return;
+
+  if (
+    operation.kind ===
+    "conversion"
+  ) {
+    openConversionModal(
+      operation
+    );
+    return;
+  }
+
+  sheet.innerHTML = `
+
+    <div class="sheet-title">
+      Изменить операцию
+    </div>
+
+    ${regularForm(
+      operation.kind,
+      operation
+    )}
+
+  `;
+
+  openModal();
+}
+
+
+async function deleteOperation(id) {
+
+  const yes =
+    await askConfirm(
+      "Удалить операцию?"
+    );
+
+  if (!yes) return;
+
+
+  try {
+
+    showLoading();
+
+    state =
+      await api(
+        "delete_operation",
+        {
+          operationId: id,
+        }
+      );
+
+    renderHistory();
+
+  } catch (error) {
+    showError(
+      error.message
+    );
+  }
+}
+
+
+// ==========================================
 // SETTINGS / ACCESS
-// =====================================================
+// ==========================================
 
 function renderSettings() {
 
-  const requests =
-    state.pendingRequests || [];
-
-
   const members =
     state.members || [];
+
+  const requests =
+    state.pendingRequests || [];
 
 
   root.innerHTML = `
@@ -1471,63 +1836,70 @@ function renderSettings() {
         ‹ Назад
       </button>
 
-
-      <div class="header">
-
-        <div>
-
-          <div class="title">
-            Настройки
-          </div>
-
-          <div class="subtitle">
-            ДОСТУП
-          </div>
-
-        </div>
-
+      <div class="title">
+        Настройки
       </div>
 
+      <div
+        style="height:24px"
+      ></div>
 
       <div class="section-title">
         Участники
       </div>
 
-
       <div class="settings-list">
 
         ${
           members
-            .map(
-              member => `
+            .map(member => `
 
-                <div class="person">
+              <div class="person">
 
-                  <div>
+                <div>
 
-                    <div class="person-name">
+                  <div class="person-name">
+                    ${escapeHtml(
+                      member.name
+                    )}
+                  </div>
 
-                      ${escapeHtml(member.name)}
-
-                    </div>
-
-                    <div class="person-subtitle">
-
-                      ${
-                        member.role ===
-                        "owner"
-                          ? "Владелец"
-                          : "Участник"
-                      }
-
-                    </div>
-
+                  <div class="person-subtitle">
+                    ${
+                      member.role ===
+                      "owner"
+                        ? "Владелец"
+                        : "Участник"
+                    }
                   </div>
 
                 </div>
 
-              `
-            )
+                ${
+                  state.role ===
+                    "owner" &&
+                  member.role !==
+                    "owner"
+                    ? `
+                      <button
+                        class="
+                          remove-member
+                        "
+                        onclick="
+                          removeMember(
+                            '${member.telegram_id}'
+                          )
+                        "
+                      >
+                        Удалить
+                      </button>
+                    `
+                    : ""
+                }
+
+              </div>
+
+            `)
             .join("")
         }
 
@@ -1538,51 +1910,38 @@ function renderSettings() {
         state.role ===
           "owner" &&
         requests.length
+          ? `
 
-        ? `
+            <div
+              class="section-title"
+              style="
+                margin-top:25px
+              "
+            >
+              Запросы
+            </div>
 
-          <div
-            class="section-title"
-            style="margin-top:25px;"
-          >
-            Запросы
-          </div>
+            <div class="settings-list">
 
-
-          <div class="settings-list">
-
-            ${
-              requests
-                .map(
-                  request => `
+              ${
+                requests
+                  .map(request => `
 
                     <div class="person">
 
                       <div>
 
                         <div class="person-name">
-
-                          ${escapeHtml(request.name)}
-
-                        </div>
-
-                        <div class="person-subtitle">
-
-                          ${
-                            request.username
-                              ? "@" +
-                                escapeHtml(
-                                  request.username
-                                )
-                              : "Telegram"
-                          }
-
+                          ${escapeHtml(
+                            request.name
+                          )}
                         </div>
 
                       </div>
 
-
-                      <div class="approval-buttons">
+                      <div class="
+                        approval-buttons
+                      ">
 
                         <button
                           class="approve"
@@ -1594,7 +1953,6 @@ function renderSettings() {
                         >
                           ✓
                         </button>
-
 
                         <button
                           class="deny"
@@ -1611,16 +1969,14 @@ function renderSettings() {
 
                     </div>
 
-                  `
-                )
-                .join("")
-            }
+                  `)
+                  .join("")
+              }
 
-          </div>
+            </div>
 
-        `
-
-        : ""
+          `
+          : ""
       }
 
     </div>
@@ -1629,89 +1985,35 @@ function renderSettings() {
 }
 
 
-// =====================================================
-// ACCESS
-// =====================================================
+async function removeMember(
+  telegramId
+) {
 
-function renderAccess() {
+  const yes =
+    await askConfirm(
+      "Удалить доступ этого участника?"
+    );
 
-  if (state.pending) {
+  if (!yes) return;
 
-    root.innerHTML = `
-
-      <div class="app access">
-
-        <h2>
-          Запрос отправлен
-        </h2>
-
-        <p>
-          Владелец бюджета должен
-          подтвердить доступ.
-        </p>
-
-        <button
-          class="primary"
-          onclick="loadState()"
-        >
-          Проверить доступ
-        </button>
-
-      </div>
-
-    `;
-
-    return;
-  }
-
-
-  root.innerHTML = `
-
-    <div class="app access">
-
-      <h2>
-        Ремонт Бюджет
-      </h2>
-
-      <p>
-        Для доступа отправь запрос
-        владельцу бюджета.
-      </p>
-
-      <button
-        class="primary"
-        onclick="requestAccess()"
-      >
-        Запросить доступ
-      </button>
-
-    </div>
-
-  `;
-}
-
-
-async function requestAccess() {
 
   try {
 
-    showLoading(
-      "Отправляем запрос..."
-    );
-
+    showLoading();
 
     state =
       await api(
-        "request_access"
+        "remove_member",
+        {
+          telegramId,
+        }
       );
 
-
-    renderAccess();
+    renderSettings();
 
   } catch (error) {
-
     showError(
-      normalizeError(error)
+      error.message
     );
   }
 }
@@ -1721,30 +2023,15 @@ async function approveAccess(
   telegramId
 ) {
 
-  try {
-
-    showLoading(
-      "Подтверждаем..."
+  state =
+    await api(
+      "approve_access",
+      {
+        telegramId,
+      }
     );
 
-
-    state =
-      await api(
-        "approve_access",
-        {
-          telegramId,
-        }
-      );
-
-
-    renderSettings();
-
-  } catch (error) {
-
-    showError(
-      normalizeError(error)
-    );
-  }
+  renderSettings();
 }
 
 
@@ -1752,36 +2039,224 @@ async function denyAccess(
   telegramId
 ) {
 
-  try {
-
-    showLoading(
-      "Отклоняем..."
+  state =
+    await api(
+      "deny_access",
+      {
+        telegramId,
+      }
     );
 
-
-    state =
-      await api(
-        "deny_access",
-        {
-          telegramId,
-        }
-      );
-
-
-    renderSettings();
-
-  } catch (error) {
-
-    showError(
-      normalizeError(error)
-    );
-  }
+  renderSettings();
 }
 
 
-// =====================================================
-// MODAL
-// =====================================================
+// ==========================================
+// ACCESS
+// ==========================================
+
+function renderAccess() {
+
+  root.innerHTML = `
+
+    <div class="app access">
+
+      <h2>
+        Ремонт Бюджет
+      </h2>
+
+      ${
+        state.pending
+          ? `
+            <p>
+              Запрос отправлен.
+              Ожидается подтверждение.
+            </p>
+
+            <button
+              class="primary"
+              onclick="loadState()"
+            >
+              Проверить доступ
+            </button>
+          `
+          : `
+            <p>
+              Для доступа отправь
+              запрос владельцу.
+            </p>
+
+            <button
+              class="primary"
+              onclick="
+                requestAccess()
+              "
+            >
+              Запросить доступ
+            </button>
+          `
+      }
+
+    </div>
+
+  `;
+}
+
+
+async function requestAccess() {
+
+  state =
+    await api(
+      "request_access"
+    );
+
+  renderAccess();
+}
+
+
+// ==========================================
+// EXPORT
+// ==========================================
+
+function exportCsv() {
+
+  const rows = [
+    [
+      "Дата",
+      "Тип",
+      "Сумма",
+      "Валюта",
+      "Комментарий",
+      "EUR",
+      "Курс",
+      "BYN",
+    ],
+  ];
+
+
+  for (
+    const operation of
+    state.operations || []
+  ) {
+
+    rows.push([
+      operation.date,
+      operation.kind,
+      operation.amount ?? "",
+      operation.currency ?? "",
+      operation.comment ?? "",
+      operation.eurAmount ?? "",
+      operation.rate ?? "",
+      operation.bynAmount ?? "",
+    ]);
+  }
+
+
+  const csv =
+    "\uFEFF" +
+    rows
+      .map(
+        row =>
+          row
+            .map(
+              value =>
+                `"${String(
+                  value
+                ).replace(
+                  /"/g,
+                  '""'
+                )}"`
+            )
+            .join(";")
+      )
+      .join("\n");
+
+
+  downloadFile(
+    csv,
+    `remont-budget-${today()}.csv`,
+    "text/csv;charset=utf-8"
+  );
+}
+
+
+function exportBackup() {
+
+  const backup = {
+    createdAt:
+      new Date()
+        .toISOString(),
+
+    version: 1,
+
+    balances:
+      state.balances,
+
+    operations:
+      state.operations,
+  };
+
+
+  downloadFile(
+    JSON.stringify(
+      backup,
+      null,
+      2
+    ),
+    `remont-budget-backup-${today()}.json`,
+    "application/json"
+  );
+}
+
+
+function downloadFile(
+  content,
+  filename,
+  type
+) {
+
+  const blob =
+    new Blob(
+      [content],
+      {
+        type,
+      }
+    );
+
+  const url =
+    URL.createObjectURL(
+      blob
+    );
+
+  const a =
+    document.createElement(
+      "a"
+    );
+
+  a.href = url;
+  a.download = filename;
+
+  document.body.appendChild(
+    a
+  );
+
+  a.click();
+
+  a.remove();
+
+  setTimeout(
+    () =>
+      URL.revokeObjectURL(
+        url
+      ),
+    1000
+  );
+}
+
+
+// ==========================================
+// HELPERS
+// ==========================================
 
 function openModal() {
   modal.classList.add(
@@ -1804,25 +2279,62 @@ modal.addEventListener(
     if (
       event.target === modal
     ) {
-
       closeModal();
     }
   }
 );
 
 
-// =====================================================
-// UI
-// =====================================================
+function askConfirm(message) {
 
-function showLoading(text) {
+  return new Promise(
+    resolve => {
+
+      if (
+        tg &&
+        typeof tg.showConfirm ===
+          "function"
+      ) {
+
+        tg.showConfirm(
+          message,
+          result =>
+            resolve(result)
+        );
+
+      } else {
+
+        resolve(
+          window.confirm(
+            message
+          )
+        );
+      }
+    }
+  );
+}
+
+
+function notify(message) {
+
+  if (
+    tg &&
+    typeof tg.showAlert ===
+      "function"
+  ) {
+    tg.showAlert(message);
+  } else {
+    alert(message);
+  }
+}
+
+
+function showLoading() {
 
   root.innerHTML = `
-
     <div class="loading">
-      ${escapeHtml(text)}
+      Загрузка...
     </div>
-
   `;
 }
 
@@ -1838,9 +2350,9 @@ function showError(message) {
       </div>
 
       <div class="error-text">
-
-        ${escapeHtml(message)}
-
+        ${escapeHtml(
+          message
+        )}
       </div>
 
     </div>
@@ -1849,95 +2361,37 @@ function showError(message) {
 }
 
 
-function notify(message) {
-
-  if (
-    tg &&
-    typeof tg.showAlert ===
-      "function"
-  ) {
-
-    tg.showAlert(message);
-
-  } else {
-
-    alert(message);
-  }
-}
-
-
-function haptic() {
-
-  try {
-
-    tg?.HapticFeedback
-      ?.notificationOccurred(
-        "success"
-      );
-
-  } catch {}
-}
-
-
-// =====================================================
-// FORMAT
-// =====================================================
-
 function today() {
 
-  const now =
+  const date =
     new Date();
 
-
-  const year =
-    now.getFullYear();
-
-
-  const month =
+  return [
+    date.getFullYear(),
     String(
-      now.getMonth() + 1
-    ).padStart(
-      2,
-      "0"
-    );
-
-
-  const day =
+      date.getMonth() + 1
+    ).padStart(2, "0"),
     String(
-      now.getDate()
-    ).padStart(
-      2,
-      "0"
-    );
-
-
-  return (
-    `${year}-${month}-${day}`
-  );
+      date.getDate()
+    ).padStart(2, "0"),
+  ].join("-");
 }
 
 
 function formatDate(date) {
 
-  if (!date) {
-    return "";
-  }
-
-
-  const parts =
+  const p =
     String(date)
       .split("-");
 
-
   if (
-    parts.length !== 3
+    p.length !== 3
   ) {
     return date;
   }
 
-
   return (
-    `${parts[2]}.${parts[1]}.${parts[0]}`
+    `${p[2]}.${p[1]}.${p[0]}`
   );
 }
 
@@ -1949,11 +2403,7 @@ function money(value) {
   ).toLocaleString(
     "ru-RU",
     {
-      minimumFractionDigits:
-        0,
-
-      maximumFractionDigits:
-        2,
+      maximumFractionDigits: 2,
     }
   );
 }
@@ -1966,107 +2416,37 @@ function formatRate(value) {
   ).toLocaleString(
     "ru-RU",
     {
-      minimumFractionDigits:
-        0,
-
-      maximumFractionDigits:
-        6,
+      maximumFractionDigits: 6,
     }
   );
-}
-
-
-function normalizeError(error) {
-
-  if (!error) {
-    return "Неизвестная ошибка";
-  }
-
-
-  if (
-    typeof error === "string"
-  ) {
-    return error;
-  }
-
-
-  if (
-    error instanceof Error
-  ) {
-    return error.message;
-  }
-
-
-  if (
-    typeof error === "object"
-  ) {
-
-    const parts = [
-      error.message,
-      error.details,
-      error.hint,
-      error.code,
-    ]
-      .filter(Boolean)
-      .map(String);
-
-
-    if (parts.length) {
-      return parts.join("\n");
-    }
-
-
-    try {
-
-      return JSON.stringify(
-        error,
-        null,
-        2
-      );
-
-    } catch {
-
-      return String(error);
-    }
-  }
-
-
-  return String(error);
 }
 
 
 function escapeHtml(text) {
 
   return String(
-    text == null
-      ? ""
-      : text
+    text ?? ""
   )
-
-  .replace(
-    /&/g,
-    "&amp;"
-  )
-
-  .replace(
-    /</g,
-    "&lt;"
-  )
-
-  .replace(
-    />/g,
-    "&gt;"
-  )
-
-  .replace(
-    /"/g,
-    "&quot;"
-  )
-
-  .replace(
-    /'/g,
-    "&#039;"
-  );
+    .replace(
+      /&/g,
+      "&amp;"
+    )
+    .replace(
+      /</g,
+      "&lt;"
+    )
+    .replace(
+      />/g,
+      "&gt;"
+    )
+    .replace(
+      /"/g,
+      "&quot;"
+    )
+    .replace(
+      /'/g,
+      "&#039;"
+    );
 }
 
 </script>
